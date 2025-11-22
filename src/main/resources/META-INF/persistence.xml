@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="UTF-8" standalone="yes"?>
+<persistence xmlns="https://jakarta.ee/xml/ns/persistence"
+             xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+             xsi:schemaLocation="https://jakarta.ee/xml/ns/persistence https://jakarta.ee/xml/ns/persistence/persistence_3_0.xsd"
+             version="3.0">
+    <persistence-unit name="logitrackapiPU" transaction-type="RESOURCE_LOCAL">
+        <provider>org.hibernate.jpa.HibernatePersistenceProvider</provider>
+
+        <!-- Listar explícitamente las entidades -->
+        <class>lalvarado.logitrackapi.models.Customer</class>
+        <class>lalvarado.logitrackapi.models.Product</class>
+        <class>lalvarado.logitrackapi.models.Order</class>
+        <class>lalvarado.logitrackapi.models.OrderItem</class>
+        <class>lalvarado.logitrackapi.models.Payment</class>
+
+        <exclude-unlisted-classes>false</exclude-unlisted-classes>
+
+        <properties>
+            <!-- Las propiedades se configuran programáticamente en JpaProducer -->
+        </properties>
+    </persistence-unit>
+</persistence>
